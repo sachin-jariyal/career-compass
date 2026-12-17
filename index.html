@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Career Compass — Job Search Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Career Compass home">
+      <span class="brand-mark">C</span>
+      <span>career<span class="brand-light">compass</span></span>
+    </a>
+    <span class="privacy"><span class="privacy-dot"></span> Local-first · Your profile stays in this browser</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR NEXT MOVE, MADE CLEARER</p>
+        <h1>Find work that fits <span>your story.</span></h1>
+        <p class="intro-copy">Search fresh roles, see how your experience lines up, and prepare a focused application — with you in control at every step.</p>
+      </div>
+      <div class="intro-badge"><span>✦</span> Thoughtful by design<br><small>No auto-apply. No invented experience.</small></div>
+    </section>
+
+    <div class="workspace">
+      <aside class="profile-panel panel">
+        <div class="panel-heading">
+          <div class="heading-icon">01</div>
+          <div><p class="eyebrow">START WITH YOU</p><h2>Your career profile</h2></div>
+        </div>
+        <p class="field-help">Add your resume and/or LinkedIn profile text. It stays in this browser and is only used here to compare job descriptions.</p>
+
+        <label for="profileName">Name <span class="optional">optional</span></label>
+        <input id="profileName" type="text" autocomplete="name" placeholder="How should we address you?">
+
+        <label for="profileText">Resume and LinkedIn experience</label>
+        <textarea id="profileText" rows="12" placeholder="Paste your resume text, or copy your LinkedIn About, Experience, and Skills sections here. Only include facts you can stand behind."></textarea>
+        <div class="profile-actions">
+          <label id="resumeUploadLabel" class="file-button" for="resumeFile">Upload resume (PDF, DOCX, TXT)</label>
+          <input id="resumeFile" type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain" hidden>
+          <span id="saveStatus" class="save-status">Saved on this device</span>
+        </div>
+        <div id="extractionSummary" class="extraction-summary" role="status" hidden></div>
+
+        <div class="privacy-note"><span>🔒</span><span>Resume text is extracted on this computer and stays in this browser. We don’t scrape LinkedIn; use LinkedIn’s “Save to PDF” on your profile, then upload that PDF here.</span></div>
+        <a class="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn to save your profile as PDF ↗</a>
+        <div class="profile-footer">
+          <button id="clearProfile" class="text-button" type="button">Clear profile</button>
+          <span>Stored locally in your browser</span>
+        </div>
+      </aside>
+
+      <section class="results-column">
+        <section class="search-panel panel">
+          <div class="panel-heading compact">
+            <div class="heading-icon">02</div>
+            <div><p class="eyebrow">EXPLORE OPPORTUNITIES</p><h2>Search current openings</h2></div>
+          </div>
+          <form id="searchForm" class="search-form">
+            <div class="search-fields">
+              <div class="search-input-wrap">
+                <label for="query">Job designation / keywords</label>
+                <input id="query" type="search" placeholder="e.g. Software Engineer, analyst" required>
+              </div>
+              <div class="search-input-wrap location-wrap">
+                <label for="location">Country or location <span class="optional">optional</span></label>
+                <input id="location" type="text" placeholder="India, Germany, Worldwide…">
+              </div>
+              <div class="search-input-wrap type-wrap">
+                <label for="jobType">Job type</label>
+                <select id="jobType">
+                  <option value="">All job types</option>
+                  <option value="full-time">Full-time</option>
+                  <option value="part-time">Part-time</option>
+                  <option value="contract">Contract</option>
+                  <option value="temporary">Temporary</option>
+                  <option value="internship">Internship</option>
+                  <option value="freelance">Freelance</option>
+                </select>
+              </div>
+              <button id="searchButton" class="button button-primary search-button" type="submit"><span>⌕</span> Find jobs</button>
+            </div>
+          </form>
+          <div class="source-note"><span class="source-icon">↗</span> 4 public job feeds · Saved searches refresh on open and daily while this tab is open · Major platforms may require API access</div>
+        </section>
+
+        <section class="jobs-section">
+          <div class="jobs-heading">
+            <div><p class="eyebrow">YOUR SHORTLIST STARTS HERE</p><h2 id="resultsTitle">Roles worth a look</h2></div>
+            <span id="resultCount" class="result-count"></span>
+          </div>
+          <div id="notice" class="notice" role="status" hidden></div>
+          <div id="jobsList" class="jobs-list">
+            <div class="empty-state panel">
+              <div class="empty-icon">⌕</div>
+              <h3>Search across borders</h3>
+              <p>Enter a role or skill to see current listings. Add a location to narrow results, or leave it blank for a broader search.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="tailorPanel" class="tailor-panel panel" hidden>
+          <div class="panel-heading compact">
+            <div class="heading-icon">03</div>
+            <div><p class="eyebrow">MAKE IT YOURS</p><h2>Application prep</h2></div>
+          </div>
+          <div class="tailor-job">
+            <div><h3 id="tailorTitle"></h3><p id="tailorCompany"></p></div>
+            <span id="coverageBadge" class="coverage-badge"></span>
+          </div>
+          <p class="disclaimer">This is a resume keyword coverage estimate, not an ATS score or hiring prediction. Job boards and employers use different systems. Never add a keyword unless it accurately describes your experience.</p>
+          <div class="keyword-grid">
+            <div><h4>Already reflected in your profile</h4><div id="matchedKeywords" class="chips"></div></div>
+            <div><h4>In the job description, not found in your profile</h4><div id="missingKeywords" class="chips muted"></div></div>
+          </div>
+          <div id="tailoredSuggestion" class="suggestion-box"></div>
+          <div class="tailor-actions">
+            <button id="copyProfile" class="button button-secondary" type="button">Copy your profile text</button>
+            <button id="downloadNotes" class="button button-secondary" type="button">Download tailoring notes</button>
+            <a id="openApplication" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer">Apply in new tab ↗</a>
+          </div>
+          <p class="review-note">This opens the original job page in a new tab; it does not submit the application. Review the role, resume, and every answer on the employer’s site before submitting.</p>
+        </section>
+      </section>
+    </div>
+    <footer class="footer">Career Compass · A personal search assistant, not an employment agency. Listings and availability can change.</footer>
+  </main>
+</body>
+</html>
